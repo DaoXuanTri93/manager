@@ -1,0 +1,5 @@
+{
+  "name": "SweetLife Bakery Manager",
+  "description": "A comprehensive management system for small bakeries featuring product inventory, point-of-sale order creation, order history tracking, and revenue reporting.",
+  "requestFramePermissions": []
+}

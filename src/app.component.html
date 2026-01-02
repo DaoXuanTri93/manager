@@ -1,0 +1,86 @@
+
+<div class="flex h-screen overflow-hidden bg-rose-50">
+  <!-- Sidebar -->
+  <aside class="hidden md:flex flex-col w-64 bg-white border-r border-rose-100 shadow-sm">
+    <div class="p-6 flex items-center justify-center border-b border-rose-50">
+      <div class="w-10 h-10 bg-rose-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">
+        SL
+      </div>
+      <h1 class="text-2xl font-bold text-rose-600 tracking-tight">SweetLife</h1>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-2">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-link flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-rose-50 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        Tổng quan
+      </a>
+      <a routerLink="/pos" routerLinkActive="active" class="nav-link flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-rose-50 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 36v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        Bán hàng (POS)
+      </a>
+      <a routerLink="/products" routerLinkActive="active" class="nav-link flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-rose-50 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+        Sản phẩm
+      </a>
+      <a routerLink="/orders" routerLinkActive="active" class="nav-link flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-rose-50 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+        </svg>
+        Đơn hàng
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-rose-50">
+      <div class="flex items-center space-x-3 text-sm text-gray-500">
+        <div class="w-8 h-8 rounded-full bg-rose-200 flex items-center justify-center text-rose-700 font-bold">A</div>
+        <div>
+          <p class="font-medium text-gray-700">Admin</p>
+          <p class="text-xs">Quản lý cửa hàng</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <div class="md:hidden fixed top-0 w-full bg-white z-20 border-b border-rose-100 flex items-center justify-between p-4">
+    <div class="font-bold text-rose-600 text-lg">SweetLife</div>
+    <button (click)="toggleMobileMenu()" class="text-gray-600">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  @if (isMobileMenuOpen) {
+    <div class="md:hidden fixed inset-0 z-10 bg-black bg-opacity-50" (click)="toggleMobileMenu()">
+        <div class="absolute right-0 top-0 bottom-0 w-64 bg-white shadow-xl p-4 flex flex-col" (click)="$event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <span class="font-bold text-lg text-rose-600">Menu</span>
+                <button (click)="toggleMobileMenu()" class="p-2 text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                 <a routerLink="/dashboard" (click)="toggleMobileMenu()" class="block px-4 py-3 rounded-lg hover:bg-rose-50 text-gray-700">Tổng quan</a>
+                 <a routerLink="/pos" (click)="toggleMobileMenu()" class="block px-4 py-3 rounded-lg hover:bg-rose-50 text-gray-700">Bán hàng</a>
+                 <a routerLink="/products" (click)="toggleMobileMenu()" class="block px-4 py-3 rounded-lg hover:bg-rose-50 text-gray-700">Sản phẩm</a>
+                 <a routerLink="/orders" (click)="toggleMobileMenu()" class="block px-4 py-3 rounded-lg hover:bg-rose-50 text-gray-700">Đơn hàng</a>
+            </nav>
+        </div>
+    </div>
+  }
+
+  <!-- Main Content Area -->
+  <main class="flex-1 overflow-auto md:p-8 p-4 pt-20 md:pt-8">
+    <router-outlet></router-outlet>
+  </main>
+</div>
